@@ -452,11 +452,6 @@
         photo: "photos/olesya.jpg"
       },
       {
-        id: "olesya",
-        name: "Олеся",
-        photo: "photos/olesya.jpg"
-      },
-      {
         id: "sabina",
         name: "Сабина",
         photo: "photos/sabina.jpg"
@@ -556,7 +551,7 @@
       portrait.closest(".cover").classList.toggle("has-photo", Boolean(photo));
       coverName.textContent = guest ? guest.alias : "Твоё имя здесь";
       coverStory.textContent = guest ? guest.headline : "Редакция держит первую полосу для тебя.";
-      monogram.textContent = guest ? guest.initials : "OB";
+      monogram.textContent = guest?.initials || guest?.name?.slice(0, 1) || "OB";
 
       portrait.hidden = true;
       monogram.hidden = false;
