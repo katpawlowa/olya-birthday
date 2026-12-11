@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff3f7">
-  <meta name="description" content="OLYA’S BIRTHDAY: The Rich Girl Issue — цифровой спецвыпуск вечеринки.">
-  <title>OLYA’S BIRTHDAY — The Rich Girl Issue</title>
+  <meta name="description" content="Мой день рождения: The Rich Girl Era — цифровой спецвыпуск вечеринки">
+  <title>OLYA’S BIRTHDAY — The Rich Girl Era</title>
 
   <style>
     :root {
@@ -445,7 +445,7 @@
         <div class="cover-header">
           <p class="label cover-kicker">Коллекционный выпуск</p>
           <p class="masthead"><span>OLYA’S</span><span>BIRTHDAY</span></p>
-          <p class="subtitle">The Rich Girl Issue</p>
+          <p class="subtitle">The Rich Girl Era</p>
         </div>
 
         <div class="stamp label" aria-hidden="true">VIP<br>ONLY</div>
@@ -454,7 +454,7 @@
            <p class="label cover-kicker cover-caption">Звезда на обложке</p>
           <div class="cover-caption" aria-live="polite" aria-atomic="true">
             <p class="cover-name" id="cover-name">Твоё имя здесь</p>
-            <p class="cover-story" id="cover-story">Редакция держит первую полосу для тебя.</p>
+            <p class="cover-story" id="cover-story">Редакция держит первую полосу для тебя</p>
           </div>
           <p class="label cover-teaser">Внутри: блеск, сплетни и вспышки</p>
         </div>
@@ -463,7 +463,7 @@
       <section aria-labelledby="welcome-title">
         <p class="label section-label">Из редакции · только для своих</p>
         <h1 class="headline" id="welcome-title">Ты — <em>на обложке.</em></h1>
-        <p class="intro">Сегодня отмечаем день рождения Оли, а первая полоса — твоя. Выбери своё имя и узнай, под каким псевдонимом тебя поймали папарацци.</p>
+        <p class="intro">Сегодня мой день рождения, а первая полоса — твоя. Выбери своё имя, чтобы увидеть свою обложку и узнать, какое задание тебе выпадет</p>
 
         <label class="field" for="guest">
           Твоё имя в списке гостей
@@ -485,7 +485,7 @@
       <section class="card mission-card" id="paparazzi" aria-labelledby="mission-heading">
         <p class="label section-label">Рубрика 01 · Paparazzi desk</p>
         <h2 id="mission-heading">Задание от папарацци</h2>
-        <p>Одна маленькая миссия на вечер. Если не твоё — можно пропустить.</p>
+        <p>Одна маленькая миссия на вечер. Первая полоса только для тебя!</p>
         <button class="button" id="mission-button" type="button">Вытянуть задание</button>
 
         <div aria-live="polite" aria-atomic="true">
@@ -499,7 +499,7 @@
 <section class="card" id="letter" aria-labelledby="letter-heading">
         <p class="label section-label">Рубрика 02 · Letters to the editor</p>
         <h2 id="letter-heading">Письмо главному редактору</h2>
-        <p>Оставь Оле пожелание, любимое воспоминание или светский «инсайд». Подписываться необязательно.</p>
+        <p>Оставь мне пожелание, поделись любимым воспоминанием или расскажи светский «инсайд». Можешь не подписываться</p>
 
         <a class="button" href="https://forms.yandex.ru/u/6b093b55902902ebf690a5d8" target="_blank" rel="noopener"
            style="display: inline-block; text-decoration: none;">
@@ -510,7 +510,7 @@
   </main>
 
   <footer class="shell footer">
-    <p class="label">© Olya’s Birthday · The Rich Girl Issue</p>
+    <p class="label">© Мой день рождения · The Rich Girl Era</p>
   </footer>
 
   <script>
@@ -573,7 +573,7 @@
     const missions = [
       {
         title: "Кадр с главной героиней",
-        text: "Поймай момент, когда Оля свободна, и предложи ей сделать совместное фото для обложки"
+        text: "Поймай момент, когда я освобожусь, и предложи мне сделать совместное фото для обложки"
       },
       {
         title: "Самый дерзкий райдер",
@@ -654,7 +654,7 @@
 
       portrait.closest(".cover").classList.toggle("has-photo", Boolean(photo));
       coverName.textContent = guest ? guest.alias : "Твоё имя здесь";
-      coverStory.textContent = guest ? guest.headline : "Редакция держит первую полосу для тебя.";
+      coverStory.textContent = guest ? guest.headline : "Редакция держит первую полосу для тебя";
       monogram.textContent = guest?.initials || guest?.name?.slice(0, 1) || "OB";
 
       portrait.hidden = true;
