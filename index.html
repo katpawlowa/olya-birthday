@@ -595,18 +595,55 @@
     const missionTitle = document.querySelector("#mission-title");
     const missionText = document.querySelector("#mission-text");
 
-    let lastMission = null;
+       const anyaMissionTitle = "Кадр с главной героиней";
+
+    function getMissionForGuest(guest) {
+      if (guest.name === "Аня") {
+        return missions.find((mission) => mission.title === anyaMissionTitle);
+      }
+
+      const availableMissions = missions.filter(
+        (mission) => mission.title !== anyaMissionTitle
+      );
+
+      // Один и тот же id гостьи всегда даёт один и тот же номер задания.
+      let hash = 2166136261;
+      for (const character of guest.id) {
+        hash = Math.imul(hash ^ character.codePointAt(0), 16777619);
+      }
+
+      return availableMissions[(hash >>> 0) % availableMissions.length];
+    }
+
+    function resetMissionButton() {
+      missionResult.hidden = true;
+      missionButton.disabled = !guestSelect.value;
+      missionButton.textContent = guestSelect.value
+        ? "Вытянуть задание"
+        : "Сначала выбери своё имя";
+    }
 
     missionButton.addEventListener("click", () => {
-      const availableMissions = missions.filter((mission) => mission !== lastMission);
-      const mission = availableMissions[Math.floor(Math.random() * availableMissions.length)];
+      const guest = guests.find((item) => item.id === guestSelect.value);
+      if (!guest) return;
 
-      lastMission = mission;
-      missionTitle.textContent = mission.title;
-      missionText.textContent = mission.text;
+      const mission = getMissionForGuest(guest);
+
+      if (!mission) {
+        missionTitle.textContent = "Задание не найдено";
+        missionText.textContent = "Проверь название задания в списке миссий.";
+      } else {
+        missionTitle.textContent = mission.title;
+        missionText.textContent = mission.text;
+      }
+
       missionResult.hidden = false;
-      missionButton.textContent = "Сменить задание";
+      missionButton.textContent = "Задание получено";
+      missionButton.disabled = true;
     });
+
+    guestSelect.addEventListener("change", resetMissionButton);
+    resetMissionButton();
 
     </script>
 </body>
