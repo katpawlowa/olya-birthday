@@ -412,14 +412,26 @@
 
     /* Голографические кнопки и розовый список имён */
     .button {
-      border: 1px solid #9f4973;
-      background: linear-gradient(115deg, #ffc7e6, #fff2ba, #e7d8ff, #ffc7e6);
-      color: #39142d;
-      box-shadow: 0 3px 0 #9f4973;
+      border: 1px solid #b8783c;
+      color: #491332;
+      background:
+        radial-gradient(circle, #fff 0 1px, transparent 2px) 0 0 / 17px 19px,
+        radial-gradient(circle, #ffe698 0 1px, transparent 2px) 7px 4px / 23px 21px,
+        linear-gradient(180deg, #ffffffbd 0%, #ffffff40 45%, transparent 48%),
+        linear-gradient(110deg, #f5a0cc, #ffd5ea 36%, #ffedb3 61%, #ec9acb);
+      box-shadow:
+        inset 0 0 0 2px #fff0c7,
+        0 3px 0 #9d4a72,
+        0 5px 12px #a9286738;
+      text-shadow: 0 1px 0 #ffffffa8;
     }
 
     .button:hover:not(:disabled) {
-      background: linear-gradient(115deg, #ffadd8, #fff5cd, #dcc5ff);
+      filter: brightness(1.08);
+      box-shadow:
+        inset 0 0 0 2px #fff5d6,
+        0 3px 0 #9d4a72,
+        0 5px 16px #d2408c63;
     }
 
     #guest {
