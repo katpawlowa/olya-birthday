@@ -538,9 +538,13 @@
       guestSelect.append(option);
     }
 
+        const defaultCoverPhoto = "photos/olya.jpg";
+
     function renderCover() {
       const guest = guests.find((item) => item.id === guestSelect.value);
-portrait.closest(".cover").classList.toggle("has-photo", Boolean(guest?.photo?.trim()));
+      const photo = guest ? (guest.photo || "").trim() : defaultCoverPhoto;
+
+      portrait.closest(".cover").classList.toggle("has-photo", Boolean(photo));
       coverName.textContent = guest ? guest.alias : "Твоё имя здесь";
       coverStory.textContent = guest ? guest.headline : "Редакция держит первую полосу для тебя.";
       monogram.textContent = guest ? guest.initials : "OB";
@@ -548,13 +552,13 @@ portrait.closest(".cover").classList.toggle("has-photo", Boolean(guest?.photo?.t
       portrait.hidden = true;
       monogram.hidden = false;
 
-      if (!guest || !guest.photo) {
+      if (!photo) {
         portrait.removeAttribute("src");
         return;
       }
 
-      if (portrait.getAttribute("src") !== guest.photo) {
-        portrait.setAttribute("src", guest.photo);
+      if (portrait.getAttribute("src") !== photo) {
+        portrait.setAttribute("src", photo);
       }
 
       if (portrait.complete && portrait.naturalWidth > 0) {
@@ -564,13 +568,11 @@ portrait.closest(".cover").classList.toggle("has-photo", Boolean(guest?.photo?.t
     }
 
     portrait.addEventListener("load", () => {
-      const guest = guests.find((item) => item.id === guestSelect.value);
-      if (guest && guest.photo && portrait.getAttribute("src") === guest.photo && portrait.naturalWidth > 0) {
+      if (portrait.hasAttribute("src") && portrait.naturalWidth > 0) {
         portrait.hidden = false;
         monogram.hidden = true;
       }
     });
-
     portrait.addEventListener("error", () => {
       portrait.hidden = true;
       monogram.hidden = false;
