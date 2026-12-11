@@ -314,6 +314,15 @@
       .cover:has(.portrait[src]:not([src=""]))::after {
       display: none;
     }
+.cover:has(.portrait[src]:not([src=""])) {
+      aspect-ratio: 3 / 4;
+      min-height: 0;
+    }
+
+    .cover .portrait {
+      object-fit: contain;
+      object-position: center;
+    }
   </style>
 </head>
 
