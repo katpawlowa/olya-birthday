@@ -13,9 +13,8 @@ figure{margin:0;position:relative;isolation:isolate;transform:rotate(-3deg);back
 canvas{display:block;width:100%;height:auto}figcaption{font:var(--pen);padding-top:7px}
 .clip{background-position:0 100%;width:17%;left:41%;top:-9%}.cd{width:44%;right:-18%;top:9%;z-index:-1;animation:spin 24s linear infinite}.heart{background-position:50% 100%;width:14%;bottom:4%;right:-5%}.star{background-position:100% 50%;left:-10%;bottom:9%;transform:rotate(-16deg)}
 .tag,.ticker,.btn{background:#190f14;color:#ffacc6;padding:6px 14px;display:inline-block;transform:rotate(-3deg)}
-#spot{position:absolute;left:-6%;top:12%;transform:rotate(-9deg);font-size:clamp(18px,3vw,34px);border:2px solid #fff8f2}
 .intro{position:relative}h2,h3,p{margin:14px 0}h2{font:bold clamp(44px,6.6vw,76px)/.97 Georgia;letter-spacing:-.06em}em{color:#ac104f}select,.btn{cursor:pointer;border:2px solid #190f14;border-radius:0;font:var(--bold);font-size:19px;padding:13px 18px;box-shadow:4px 4px #b4105d;transform:none;text-decoration:none}
-select{display:block;width:100%;background:#fff8f2;color:#190f14;margin:18px auto}.btn:hover,.btn:focus-visible{background:#b4105d;color:white;box-shadow:4px 4px #190f14}
+select{display:block;min-width:0;max-width:100%;width:100%;background:#fff8f2;color:#190f14;margin:18px auto}.btn:hover,.btn:focus-visible{background:#b4105d;color:white;box-shadow:4px 4px #190f14}
 button:disabled{opacity:.65;cursor:default}#save{margin:16px 0}#save button{margin:4px;font-size:16px}
 .sms{position:relative;display:inline-flex;align-items:center;border:0;background:none;color:inherit;font:var(--pen);cursor:pointer;padding:12px 0 12px 65px}.sms i{left:0;width:65px;background-position:50% 0;transform:rotate(-15deg)}.sms:hover i{transform:rotate(5deg)}
 nav a{color:inherit;margin:0 6px;font-size:14px;text-underline-offset:4px}
@@ -35,13 +34,12 @@ footer{position:relative;padding:28px 0;font-size:15px}.ball{background-position
 @media(max-width:740px){main{padding-top:12px}.hero,.columns{display:flex;flex-direction:column;gap:35px;padding:30px 4%}.intro{display:contents}.intro>span,.intro>p{display:none}.intro h2{order:-2;margin:0;font-size:clamp(31px,8vw,48px)}select{order:-1;margin:-20px 0 4px}figure{width:87%}figcaption{font-size:23px}#save,.sms,nav{margin:-12px 0}article{width:100%}.camera,.bow{width:21%;top:-4%}.ticker{margin-top:14px;font-size:18px}footer{padding-right:56px;font-size:12px}.ball{width:58px}}
 @media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important}}
 h1{font-size:min(9.8vw,109px);word-spacing:.065em}
-#spot{top:26%;font-size:clamp(16px,2.3vw,26px);padding:4px 8px}
 .star{bottom:19%;width:18%}
 #note{margin-bottom:20px}
 body:after{position:absolute;height:100%}body{position:relative}
 </style>
 <main><header><div><span>Birthday edition</span><span>♥ Only for friends ♥</span><span>Issue № 01</span></div><h1>RICH GIRL DAILY</h1><small>Society • Secrets • Scandals</small></header>
-<section class="hero"><figure><i class="cd"></i><canvas id="cover" width="1080" height="1440" role="img"></canvas><i class="clip"></i><i class="star"></i><i class="heart"></i><span id="spot" class="tag">Exclusive!</span><figcaption id="caption" aria-live="polite"></figcaption></figure>
+<section class="hero"><figure><i class="cd"></i><canvas id="cover" width="1080" height="1440" role="img"></canvas><i class="clip"></i><i class="star"></i><i class="heart"></i><figcaption id="caption" aria-live="polite"></figcaption></figure>
 <div class="intro"><span class="tag">The Rich Girl Era</span><h2>Ты — <em>на обложке!</em></h2><p>Папарацци уже здесь. Выбери своё имя и узнай, что о тебе написали в спецвыпуске ко дню рождения Оли.</p>
 <select id="guest" aria-label="Выбери своё имя"><option value="">Найди своё имя ♡</option></select>
 <div id="save" hidden><button class="btn" id="download">Сохранить обложку</button><button class="btn" id="story">Сторис 9:16</button></div>
@@ -56,144 +54,35 @@ body:after{position:absolute;height:100%}body{position:relative}
 <footer>Rich Girl Daily ♥ Happy Birthday, Оля!<i class="ball"></i></footer></main>
 <dialog id="sms"><form method="dialog"><small>От редакции • 23:59</small><p>Если спросят, во сколько мы ушли, скажи, что мы ещё там. ♡</p><button class="btn">Прочитано</button></form></dialog>
 <script>
+// Жеребьёвка сохранена для всех устройств. Задание № 11 закреплено за Аней.
 const guests = [
-      {
-        id: "lena",
-        name: "Лена",
-        alias: "Лена де Шампань",
-        initials: "ЛШ",
-        photo: "photos/lena.jpg",
-        headline: "Эксклюзив: замечена на вечеринке года. От комментариев отказалась, от шампанского — нет."
-      },
-      {
-        id: "alena",
-        name: "Алёна",
-        photo: "photos/alena.jpg"
-      },
-       {
-        id: "anya",
-        name: "Аня",
-        photo: "photos/anya.jpg"
-      },
-      {
-        id: "dina",
-        name: "Дина",
-        photo: "photos/dina.jpg"
-      },
-      {
-        id: "katya",
-        name: "Катя",
-        photo: "photos/katya.jpg"
-      },
-      {
-        id: "ksysha",
-        name: "Ксюша",
-        photo: "photos/ksysha.jpg"
-      },
-      {
-        id: "olesya",
-        name: "Олеся",
-        photo: "photos/olesya.jpg"
-      },
-      {
-        id: "sabina",
-        name: "Сабина",
-        photo: "photos/sabina.jpg"
-      },
-      {
-        id: "rita",
-        name: "Рита",
-        alias: "Рита де Люкс",
-        initials: "РЛ",
-        photo: "photos/rita.jpg",
-        headline: "Эксклюзив: Рита де Люкс приехала без свиты. Через пять минут весь зал выглядел как её свита."
-      }
-    ];
+  {id: "rita", name: "Маргарита Де Бош", photo: "photos/rita.jpg", mission: 3},
+  {id: "lena", name: "Бридаль", photo: "photos/lena.jpg", mission: 2},
+  {id: "nelya", name: "Нела", photo: "photos/nelya.jpg", mission: 1},
+  {id: "masha", name: "Машка", photo: "photos/masha.jpg", mission: 5},
+  {id: "sabina", name: "Сабина Блэквуд", photo: "photos/sabina.jpg", mission: 4},
+  {id: "alena", name: "Аллен О’Кристаль", photo: "photos/alena.jpg", mission: 10},
+  {id: "ksysha", name: "Ксения Сент-Клер", photo: "photos/ksysha.jpg", mission: 7},
+  {id: "olesya", name: "Олеся Де Периньон", photo: "photos/olesya.jpg", mission: 8},
+  {id: "dina", name: "Дина Валентайн", photo: "photos/dina.jpg", mission: 6},
+  {id: "katya", name: "Принцесса Бич", photo: "photos/katya.jpg", mission: 9},
+  {id: "anya", name: "Антуанетта Пуаро", photo: "photos/anya.jpg", mission: 11},
+];
+const missions = {
+  1: {title: "Кадр с главной героиней", text: "Сделай фото с именинницей."},
+  2: {title: "Тост на миллион", text: "Скажи короткий тост."},
+  3: {title: "Кадр для обложки", text: "Сделай фото у фотозоны."},
+  4: {title: "Срочно в номер!", text: "Придумай таблоидный заголовок к фото на пресс-волле."},
+  5: {title: "Звёздное трио", text: "Сделай фото с двумя другими гостьями."},
+  6: {title: "Комплимент без фильтра", text: "Скажи приятное одной из гостей."},
+  7: {title: "Саундтрек вечера", text: "Закажи песню нулевых и объясни, почему без неё вечеринка не состоится."},
+  8: {title: "Послание в кадре", text: "Запиши Оле видеопожелание."},
+  9: {title: "История одного цветка", text: "Расскажи, почему выбрала именно его."},
+  10: {title: "После титров", text: "Оставь пожелание, которое Оля прочитает после вечеринки."},
+  11: {title: "Рилс для звезды", text: "Стань моим видеографом на вечер, мы должны разорвать соцсети!"},
+};
+function getMissionForGuest(guest) { return missions[guest.mission]; }
 
-    const missions = [
-      {
-        title: "Кадр с главной героиней",
-        text: "Поймай момент, когда я освобожусь, и предложи мне сделать совместное фото для обложки"
-      },
-      {
-        title: "Самый дерзкий райдер",
-        text: "Спроси у двух гостий, что было бы обязательным в их звёздном райдере. Выбери ответ, достойный первой полосы"
-      },
-      {
-        title: "Три кадра в стиле нулевых",
-        text: "Найди три детали в духе нулевых: блеск для губ, стразы, мини-сумку или что-то неожиданное, собери из них три кадра"
-      },
-      {
-        title: "Светская хроника",
-        text: "Придумай с соседкой по столику заголовок о вашем появлении на вечеринке. Чем драматичнее, тем лучше"
-      },
-      {
-        title: "Обложка на двоих",
-        text: "Пригласи гостью, с которой ещё не знакома, сделать фото как у звёздного дуэта. Заодно придумайте себе название"
-      },
-  {
-    title: "Один предмет — три образа",
-    text: "Возьми свой аксессуар и придумай три способа подать его в кадре: «на премьере», «после вечеринки» и «без комментариев»."
-  },
-  {
-    title: "Красная дорожка без дорожки",
-    text: "Сними пятисекундный ролик, будто только что вышла из лимузина и идешь по красной дорожке"
-  },
-  {
-    title: "Срочно в печать",
-    text: "Придумай безобидный, но драматичный заголовок о том, что уже произошло на вечеринке. Например: «Она пришла на час — и осталась до последнего трека»"
-  },
-  {
-    title: "Интервью на один вопрос",
-    text: "Спроси у любой гостьи: «Если бы про тебя снимали реалити-шоу, как бы называлась сегодняшняя серия?»"
-  },
-  {
-    title: "Лицо рекламной кампании",
-    text: "Выбери обычный предмет — салфетку, дольку лимона или заколку — и сделай кадр, будто это новинка люксового бренда. Придумай ей слоган"
-  },
-  {
-    title: "Саундтрек выхода",
-    text: "Узнай у трёх гостий, под какой трек они бы вышли на красную дорожку. Выбери хит, который стал бы саундтреком спецвыпуска"
-  },
-  {
-    title: "Почти коллаборация",
-    text: "Найди гостью, с которой у вас совпадает деталь образа. Придумайте название вашей совместной коллекции"
-  },
-  {
-    title: "Прогноз от редакции",
-    text: "Придумай три шуточных тренда следующего сезона и предложи соседке выбрать тот, который она бы действительно попробовала"
-  },
-  {
-    title: "Кадр после вспышки",
-    text: "Предложи двум гостьям разыграть сцену «нас застали за обсуждением главной новости вечера». Снимите один постановочный кадр"
-  },
-  {
-    title: "Премия за выход",
-    text: "Выбери деталь чужого образа, которая тебе правда понравилась, придумай ей добрую номинацию и объяви её обладательнице: например, «Лучший блеск в главной роли»"
-  }
-    ];
-
-    const anyaMissionTitle = "Кадр с главной героиней";
-
-    function getMissionForGuest(guest) {
-      if (guest.name === "Аня") {
-        return missions.find((mission) => mission.title === anyaMissionTitle);
-      }
-
-      const availableMissions = missions.filter(
-        (mission) => mission.title !== anyaMissionTitle
-      );
-
-      // Один и тот же id гостьи всегда даёт один и тот же номер задания.
-      let hash = 2166136261;
-      for (const character of guest.id) {
-        hash = Math.imul(hash ^ character.codePointAt(0), 16777619);
-      }
-
-      return availableMissions[(hash >>> 0) % availableMissions.length];
-    }
-
-    
 const $=id=>document.getElementById(id),select=$('guest'),canvas=$('cover'),ctx=canvas.getContext('2d'),btn=$('open');
 for(const g of guests)select.add(new Option(g.name,g.id));
 let guest,picture;
@@ -217,10 +106,10 @@ function paint(){
  line('B I R T H D A Y    E D I T I O N',358,'bold 38px Georgia');
  if(art.naturalWidth){let s=art.naturalWidth/3;ctx.drawImage(art,s,s*2,s,s,185,334,710,710)}
  ctx.shadowColor='#600025';ctx.shadowBlur=18;
- line(guest?.initials||name[0],770,'italic bold 295px Georgia');
+ line(name[0],770,'italic bold 295px Georgia');
  ctx.shadowBlur=0;
- line(guest?.alias||name,1110,'bold 126px Georgia');
- let words=(guest?.headline||'Главная героиня этого вечера').split(' '),rows=[''];
+ line(name,1110,'bold 126px Georgia');
+ let words=(guest?'В центре внимания Rich Girl Daily':'Главная героиня этого вечера').split(' '),rows=[''];
  ctx.font='44px Arial';
  for(let w of words){if(ctx.measureText(rows.at(-1)+w).width>902)rows.push('');rows[rows.length-1]+=w+' '}
  rows.forEach((r,i)=>line(r,1190+i*52,'44px Arial'));
@@ -229,7 +118,6 @@ function paint(){
 function change(){
  guest=guests.find(g=>g.id===select.value);picture=null;paint();
  $('caption').textContent=guest?guest.name+' • Rich Girl Era ♡':'Good friends. Great stories. ♡';
- $('spot').textContent=guest?'Spotted!':'Exclusive!';
  $('save').hidden=!guest;
  $('paparazzi').classList.remove('open');$('note').hidden=true;
  btn.textContent=guest?'Вскрыть конверт':'Сначала выбрать имя';
@@ -238,7 +126,6 @@ function change(){
  img.src=guest?.photo||'photos/olya.jpg';
  if(guest&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  canvas.animate([{filter:'brightness(3)'},{filter:'none'}],400);
- $('spot').animate([{scale:2,opacity:0},{scale:1,opacity:1}],500)
  }
 }
 select.onchange=change;change();document.fonts.ready.then(paint);
